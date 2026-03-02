@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 19th Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #1a1a2e;
+    min-height: 100vh;
+    overflow: hidden;
+    color: white;
+  }
+
+  /* ===== COVER ===== */
+  #cover {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0;
+    z-index: 100;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    background: radial-gradient(ellipse at 50% 40%, #2d1b4e 0%, #1a1a2e 70%);
+  }
+
+  #cover.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.05);
+  }
+
+  .cover-stars {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite var(--delay);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-style: italic;
+    color: #f9d9a8;
+    text-align: center;
+    text-shadow: 0 0 40px rgba(249,217,168,0.5);
+    margin-bottom: 0.3em;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .cover-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    animation: fadeUp 1.2s ease 0.2s both;
+    margin-bottom: 3rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cover-buttons {
+    display: flex; gap: 2rem;
+    animation: fadeUp 1.2s ease 0.5s both;
+  }
+
+  .cover-btn {
+    position: relative;
+    padding: 1.1rem 2.2rem;
+    border: 1px solid rgba(249,217,168,0.4);
+    border-radius: 4px;
+    background: rgba(249,217,168,0.05);
+    color: #f9d9a8;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+  }
+
+  .cover-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(249,217,168,0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .cover-btn:hover::before { transform: translateX(0); }
+  .cover-btn:hover {
+    border-color: rgba(249,217,168,0.8);
+    box-shadow: 0 0 20px rgba(249,217,168,0.2);
+  }
+
+  .cover-btn .btn-icon {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  /* ===== LETTER VIEW ===== */
+  #letter-view {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 50;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.6s ease;
+    background: radial-gradient(ellipse at 50% 30%, #2d1b4e 0%, #1a1a2e 70%);
+  }
+
+  #letter-view.active {
+    opacity: 1; pointer-events: all;
+  }
+
+  .letter-paper {
+    background: #fdf8f0;
+    color: #3a2c1e;
+    border-radius: 2px;
+    width: min(650px, 90vw);
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 3.5rem 3rem;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+    animation: letterOpen 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes letterOpen {
+    from { transform: scale(0.85) translateY(30px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c4975a, #f9d9a8, #c4975a);
+  }
+
+  .letter-date {
+    font-size: 0.8rem;
+    color: #9a8570;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .letter-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #5c3d2e;
+    margin-bottom: 1.2rem;
+  }
+
+  .letter-body {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: #4a3728;
+  }
+
+  .letter-body p { margin-bottom: 1rem; }
+
+  .letter-sign {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #5c3d2e;
+    margin-top: 1.5rem;
+  }
+
+  .letter-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c4975a, transparent);
+    margin: 1.5rem auto;
+  }
+
+  .back-btn {
+    position: fixed;
+    top: 1.5rem; left: 1.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(249,217,168,0.3);
+    border-radius: 3px;
+    background: rgba(249,217,168,0.05);
+    color: rgba(249,217,168,0.7);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+  }
+
+  .back-btn:hover {
+    border-color: rgba(249,217,168,0.7);
+    color: #f9d9a8;
+  }
+
+  /* ===== CAKE VIEW ===== */
+  #cake-view {
+    position: fixed; inset: 0;
+    z-index: 50;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.6s ease;
+    cursor: none;
+    overflow: hidden;
+  }
+
+  #cake-view.active {
+    opacity: 1; pointer-events: all;
+  }
+
+  #cake-canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+
+  /* Custom cursor wand */
+  #wand-cursor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-8px, -8px);
+    transition: none;
+  }
+
+  .wand-body {
+    width: 4px;
+    height: 30px;
+    background: linear-gradient(to bottom, #6b4c2a, #3a2810);
+    border-radius: 2px;
+    transform: rotate(-45deg);
+    transform-origin: bottom center;
+    position: relative;
+  }
+
+  .wand-tip {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #f9d9a8;
+    box-shadow: 0 0 8px #f9d9a8, 0 0 20px rgba(249,217,168,0.5);
+    position: absolute;
+    top: -4px; left: -2px;
+    transition: all 0.2s;
+  }
+
+  .wand-tip.lit {
+    background: #ff9f43;
+    box-shadow: 0 0 12px #ff9f43, 0 0 30px rgba(255,159,67,0.7), 0 0 60px rgba(255,100,0,0.3);
+  }
+
+  /* Cake hint text */
+  .cake-hint {
+    position: fixed;
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  .cake-hint p {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<div id="cover">
+  <div class="cover-stars" id="stars"></div>
+
+  <div class="cover-title">Happy Kate 19th Birthday</div>
+  <div class="cover-sub">A little something for you 🎀</div>
+
+  <div class="cover-buttons">
+    <button class="cover-btn" onclick="showLetter()">
+      <span class="btn-icon">✉️</span>
+      Read Letter
+    </button>
+    <button class="cover-btn" onclick="showCake()">
+      <span class="btn-icon">🎂</span>
+      Cake Time
+    </button>
+  </div>
+</div>
+
+<!-- ===== LETTER VIEW ===== -->
+<div id="letter-view">
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="letter-paper">
+    <div class="letter-greeting">亲爱的闫俏俏同学 十九岁生日快乐！</div>
+    <div class="letter-divider"></div>
+    <div class="letter-body">
+      <p>原谅我想了想也还没想好今年究竟该怎么祝贺你的生日好呢 最后还是写点什么 礼物等见面再期待一下好了！</p>
+      <p>首先先祝贺你成功的度过了来到国外的第一个生日</p>
+      <p>第一年 总是不容易的 独自生活和学习真的是一件很难的事啊 想必有很多辛苦和烦恼的时候 我总想和你说起我的 却不怎么听你说 我知道你一直是个很善良坚强的小孩 自己消化的坎坷可能会更苦涩 不过相比也一定带来了更多前所未有的成长 总而言之 十八岁的闫俏俏同学真的辛苦了! 特别特别棒</p>
+      <p>这一年里你也给我带来了很多很多 无论是日常闲聊 一起看看比赛 还是我有时被学业压力折磨的时候 从我刚来到这里的彷徨恐慌到现在逐渐平静稳定的生活状态 我觉得你特别重要 一直可爱的温暖的努力的你 像是我人生中少有的稳定锚点 我无论如何都一直信任和珍惜的关系 无论距离和时差 我一直都非常感激和相信你带给我的理解 支持 和勇气 一直都没有变化</p>
+      <p>还记得我们离开之前的惶恐 我那时觉得生命中的一切都在流失 也很难再重新得到什么 现在看来 也不一定全对或全错 不过其实命运来的没想象的那么急促 如果是这样希望你能享受生命里每个美好的瞬间 在同样的时间里更快乐更有勇气的面对未来</p>
+      <p>既然如此 祝你幸福平安的前行  祝你的愿望和目标都能实现 祝你健康快乐 一切都比期望的再好一些</p>
+      <p>我也会依然一直在这里</p>
+      <p>十九岁快乐！！享受我们步入二十代前的最后一年吧</p>
+    </div>
+    <div class="letter-divider"></div>
+    <div class="letter-sign">loveuuuuu<br>by jry</div>
+  </div>
+</div>
+
+<!-- ===== CAKE VIEW ===== -->
+<div id="cake-view">
+  <button class="back-btn" onclick="goBack()" style="z-index:300">← Back</button>
+  <div class="cake-hint" id="cakeHint">
+    <p>Double click to light the wand · Wave it near the candle</p>
+  </div>
+  <canvas id="cake-canvas"></canvas>
+  <div id="wand-cursor">
+    <div class="wand-body">
+      <div class="wand-tip" id="wandTip"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== STARS =====
+(function() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%; top:${Math.random()*100}%;
+      --dur:${2+Math.random()*3}s;
+      --delay:${-Math.random()*5}s;
+    `;
+    container.appendChild(s);
+  }
+})();
+
+// ===== NAVIGATION =====
+let currentView = 'cover';
+
+function showLetter() {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('letter-view').classList.add('active');
+  currentView = 'letter';
+}
+
+function showCake() {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('cake-view').classList.add('active');
+  currentView = 'cake';
+  initCake();
+}
+
+function goBack() {
+  document.getElementById('cover').classList.remove('hidden');
+  document.getElementById('letter-view').classList.remove('active');
+  document.getElementById('cake-view').classList.remove('active');
+  currentView = 'cover';
+}
+
+// ===== CAKE GAME =====
+let cakeInitialized = false;
+
+function initCake() {
+  if (cakeInitialized) return;
+  cakeInitialized = true;
+
+  const canvas = document.getElementById('cake-canvas');
+  const ctx = canvas.getContext('2d');
+  const wandCursor = document.getElementById('wand-cursor');
+  const wandTip = document.getElementById('wandTip');
+  const cakeHint = document.getElementById('cakeHint');
+
+  let W, H;
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // State
+  let mouseX = W/2, mouseY = H/2;
+  let wandLit = false;
+  let candleLit = false;
+  let flameAnim = 0;
+  let sparkles = [];
+  let fireworks = [];
+  let magicTrails = [];
+  let decorations = [];
+  let hoverNearCandle = false;
+  let hoverTime = 0;
+  let shakeHistory = [];
+  let lastPos = { x: 0, y: 0 };
+
+  // Audio
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx;
+  function getAudio() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    return audioCtx;
+  }
+
+  function playSparkle() {
+    try {
+      const a = getAudio();
+      const o = a.createOscillator();
+      const g = a.createGain();
+      o.connect(g); g.connect(a.destination);
+      o.frequency.setValueAtTime(800 + Math.random()*400, a.currentTime);
+      o.frequency.exponentialRampToValueAtTime(1200 + Math.random()*600, a.currentTime + 0.1);
+      g.gain.setValueAtTime(0.15, a.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.2);
+      o.start(); o.stop(a.currentTime + 0.2);
+    } catch(e){}
+  }
+
+  function playFirework() {
+    try {
+      const a = getAudio();
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          const o = a.createOscillator();
+          const g = a.createGain();
+          o.connect(g); g.connect(a.destination);
+          o.frequency.setValueAtTime(300 + Math.random()*200, a.currentTime);
+          o.frequency.exponentialRampToValueAtTime(80, a.currentTime + 0.3);
+          g.gain.setValueAtTime(0.1, a.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.35);
+          o.start(); o.stop(a.currentTime + 0.35);
+        }, i * 60);
+      }
+    } catch(e){}
+  }
+
+  function playDecoration() {
+    try {
+      const a = getAudio();
+      const notes = [523, 659, 784, 1047];
+      const note = notes[Math.floor(Math.random() * notes.length)];
+      const o = a.createOscillator();
+      const g = a.createGain();
+      o.connect(g); g.connect(a.destination);
+      o.frequency.value = note;
+      o.type = 'sine';
+      g.gain.setValueAtTime(0.12, a.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.3);
+      o.start(); o.stop(a.currentTime + 0.3);
+    } catch(e){}
+  }
+
+  // Cake geometry
+  function getCakeGeom() {
+    const cx = W/2, cy = H/2;
+    return {
+      cx, cy,
+      // bottom tier
+      bx: cx - 150, by: cy - 30, bw: 300, bh: 120, br: 25,
+      // top tier
+      tx: cx - 100, ty: cy - 145, tw: 200, th: 110, tr: 25,
+      // candle
+      candleX: cx, candleY: cy - 145,
+      candleW: 16, candleH: 40,
+      // cream circles bottom
+      bottomCircles: Array.from({length:8}, (_,i) => ({
+        x: cx - 150 + 20 + i*40, y: cy + 88, r: 22
+      })),
+      // cream circles middle
+      topCircles: Array.from({length:6}, (_,i) => ({
+        x: cx - 100 + 18 + i*35, y: cy - 33, r: 22
+      }))
+    };
+  }
+
+  function isOnCake(x, y) {
+    const g = getCakeGeom();
+    // bottom tier rect
+    const inBottom = x > g.bx && x < g.bx+g.bw && y > g.by && y < g.by+g.bh;
+    // top tier rect
+    const inTop = x > g.tx && x < g.tx+g.tw && y > g.ty && y < g.ty+g.th;
+    // cream circles
+    const inCircle = [...g.bottomCircles, ...g.topCircles].some(c =>
+      Math.hypot(x - c.x, y - c.y) <= c.r
+    );
+    return inBottom || inTop || inCircle;
+  }
+
+  // Mouse tracking
+  document.getElementById('cake-view').addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+
+    // Move wand cursor
+    wandCursor.style.left = mouseX + 'px';
+    wandCursor.style.top = mouseY + 'px';
+
+    // Magic trail if not on cake
+    if (candleLit && !isOnCake(mouseX, mouseY)) {
+      magicTrails.push({
+        x: mouseX, y: mouseY,
+        life: 1, maxLife: 1,
+        r: 3 + Math.random() * 4,
+        hue: Math.random() * 60 + 280
+      });
+    }
+
+    // Shake detection (to extinguish)
+    shakeHistory.push({ x: mouseX, y: mouseY, t: Date.now() });
+    shakeHistory = shakeHistory.filter(p => Date.now() - p.t < 400);
+    if (shakeHistory.length > 10 && wandLit && !candleLit) {
+      let totalDist = 0;
+      for (let i = 1; i < shakeHistory.length; i++) {
+        totalDist += Math.hypot(shakeHistory[i].x - shakeHistory[i-1].x, shakeHistory[i].y - shakeHistory[i-1].y);
+      }
+      if (totalDist > 600) {
+        wandLit = false;
+        wandTip.classList.remove('lit');
+      }
+    }
+  });
+
+  document.getElementById('cake-view').addEventListener('dblclick', (e) => {
+    if (!candleLit) {
+      wandLit = !wandLit;
+      wandTip.classList.toggle('lit', wandLit);
+      if (wandLit) {
+        for (let i = 0; i < 8; i++) {
+          sparkles.push({
+            x: e.clientX + (Math.random()-0.5)*20,
+            y: e.clientY + (Math.random()-0.5)*20,
+            vx: (Math.random()-0.5)*4,
+            vy: -Math.random()*4-1,
+            life: 1, r: 2+Math.random()*3,
+            hue: Math.random()*60+20
+          });
+        }
+      }
+    }
+  });
+
+  document.getElementById('cake-view').addEventListener('click', (e) => {
+    if (candleLit) {
+      if (isOnCake(e.clientX, e.clientY)) {
+        // Add decoration
+        const emojis = ['🌸','⭐','💫','✨','🌟','🎀','💝','🌙','🦋','🌺'];
+        decorations.push({
+          x: e.clientX, y: e.clientY,
+          emoji: emojis[Math.floor(Math.random()*emojis.length)],
+          scale: 0, targetScale: 1,
+          life: 1
+        });
+        playDecoration();
+      } else {
+        // Firework
+        launchFirework(e.clientX, e.clientY);
+        playFirework();
+      }
+    }
+  });
+
+  function launchFirework(x, y) {
+    const colors = ['#ff6b9d','#ffd93d','#6bcb77','#4d96ff','#f9d9a8','#c77dff'];
+    const particles = [];
+    for (let i = 0; i < 40; i++) {
+      const angle = (Math.PI * 2 * i) / 40 + Math.random() * 0.3;
+      const speed = 3 + Math.random() * 5;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        r: 2 + Math.random() * 3,
+        trail: []
+      });
+    }
+    fireworks.push({ particles, born: Date.now() });
+  }
+
+  // Draw rounded rect
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.lineTo(x+w-r, y);
+    ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r);
+    ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    ctx.lineTo(x+r, y+h);
+    ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+    ctx.lineTo(x, y+r);
+    ctx.quadraticCurveTo(x, y, x+r, y);
+    ctx.closePath();
+  }
+
+  function drawCake(t) {
+    const g = getCakeGeom();
+
+    // Background
+    if (candleLit) {
+      // Warm background
+      const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.7);
+      grad.addColorStop(0, '#3d2050');
+      grad.addColorStop(1, '#1a1a2e');
+      ctx.fillStyle = grad;
+    } else {
+      // Dark with spotlight if wand lit
+      if (wandLit) {
+        const grad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 250);
+        grad.addColorStop(0, '#2d1b4e');
+        grad.addColorStop(1, '#0a0a18');
+        ctx.fillStyle = grad;
+      } else {
+        ctx.fillStyle = '#0a0a18';
+      }
+    }
+    ctx.fillRect(0, 0, W, H);
+
+    // ---- Cake plate ----
+    ctx.fillStyle = '#e8d5a3';
+    roundRect(ctx, g.bx - 20, g.by + g.bh, g.bw + 40, 20, 8);
+    ctx.fill();
+
+    // ---- Bottom tier ----
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, g.bx, g.by, g.bw, g.bh, g.br);
+    ctx.fill();
+    // Strawberry decorations on side
+    ctx.fillStyle = '#ffb3c1';
+    for (let i = 1; i < 4; i++) {
+      const px = g.bx + g.bw * (i/4);
+      ctx.beginPath(); ctx.arc(px, g.by + g.bh/2, 8, 0, Math.PI*2); ctx.fill();
+    }
+
+    // Bottom cream circles
+    g.bottomCircles.forEach(c => {
+      ctx.fillStyle = '#ffe4e1';
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI*2); ctx.fill();
+    });
+
+    // ---- Top tier ----
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, g.tx, g.ty, g.tw, g.th, g.tr);
+    ctx.fill();
+
+    // Top cream circles
+    g.topCircles.forEach(c => {
+      ctx.fillStyle = '#ffe4e1';
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI*2); ctx.fill();
+    });
+
+    // ---- Decorations ====
+    decorations.forEach(d => {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, d.scale);
+      ctx.font = `${28 * d.scale}px serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(d.emoji, d.x, d.y);
+      ctx.restore();
+    });
+
+    // ---- Candle ----
+    const cx = g.candleX, cy = g.candleY;
+    ctx.fillStyle = '#ffb6c1';
+    roundRect(ctx, cx - g.candleW/2, cy - g.candleH, g.candleW, g.candleH, 3);
+    ctx.fill();
+    // Candle stripe
+    ctx.strokeStyle = '#ff9fb2'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - g.candleW/2 + 2, cy - g.candleH + 10);
+    ctx.lineTo(cx + g.candleW/2 - 2, cy - g.candleH + 10);
+    ctx.stroke();
+
+    // ---- Flame ----
+    if (candleLit) {
+      flameAnim += 0.08;
+      const flicker = Math.sin(flameAnim * 3) * 2;
+      const grad = ctx.createRadialGradient(cx, cy - g.candleH - 12, 2, cx, cy - g.candleH - 12, 18);
+      grad.addColorStop(0, '#fff7a0');
+      grad.addColorStop(0.4, '#ffad3b');
+      grad.addColorStop(1, 'rgba(255,80,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(cx + flicker*0.3, cy - g.candleH - 12, 8 + flicker*0.5, 18, 0, 0, Math.PI*2);
+      ctx.fill();
+      // Glow
+      ctx.fillStyle = 'rgba(255,200,80,0.12)';
+      ctx.beginPath();
+      ctx.arc(cx, cy - g.candleH - 12, 40, 0, Math.PI*2);
+      ctx.fill();
+    } else if (wandLit) {
+      // Show hover glow near candle
+      const dist = Math.hypot(mouseX - cx, mouseY - (cy - g.candleH));
+      if (dist < 80) {
+        hoverNearCandle = true;
+        hoverTime += 0.02;
+        if (hoverTime >= 1) {
+          candleLit = true;
+          hoverTime = 0;
+          cakeHint.innerHTML = '<p>Click the cake to add decorations</p><p>Click anywhere else for fireworks ✨</p>';
+        }
+        // Progress ring
+        ctx.strokeStyle = `rgba(255,200,80,${0.5+hoverTime*0.5})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy - g.candleH, 25, -Math.PI/2, -Math.PI/2 + Math.PI*2*hoverTime);
+        ctx.stroke();
+        // Spark from wand tip
+        if (Math.random() > 0.6) {
+          sparkles.push({
+            x: mouseX, y: mouseY,
+            vx: (cx - mouseX) * 0.08 + (Math.random()-0.5)*2,
+            vy: (cy - g.candleH - mouseY) * 0.08 + (Math.random()-0.5)*2,
+            life: 1, r: 1+Math.random()*2,
+            hue: 40 + Math.random()*20
+          });
+        }
+      } else {
+        hoverNearCandle = false;
+        hoverTime = Math.max(0, hoverTime - 0.05);
+      }
+    }
+
+    // ---- Wand sparkles ----
+    sparkles.forEach(s => {
+      ctx.fillStyle = `hsla(${s.hue}, 100%, 70%, ${s.life})`;
+      const sr = Math.max(0, s.r * s.life);
+      ctx.beginPath(); ctx.arc(s.x, s.y, sr, 0, Math.PI*2); ctx.fill();
+    });
+
+    // ---- Magic trails ----
+    magicTrails.forEach(tr => {
+      const trR = Math.max(0, tr.r);
+      const grad = ctx.createRadialGradient(tr.x, tr.y, 0, tr.x, tr.y, trR);
+      grad.addColorStop(0, `hsla(${tr.hue},80%,70%,${tr.life*0.8})`);
+      grad.addColorStop(1, `hsla(${tr.hue},80%,70%,0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(tr.x, tr.y, trR, 0, Math.PI*2); ctx.fill();
+    });
+
+    // ---- Fireworks ----
+    fireworks.forEach(fw => {
+      fw.particles.forEach(p => {
+        const pr = Math.max(0, p.r * p.life);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.life;
+        ctx.beginPath(); ctx.arc(p.x, p.y, pr, 0, Math.PI*2); ctx.fill();
+        // Trail
+        if (p.trail.length > 1) {
+          ctx.globalAlpha = p.life * 0.3;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.trail[0].x, p.trail[0].y);
+          p.trail.forEach(pt => ctx.lineTo(pt.x, pt.y));
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      });
+    });
+
+    // Draw "19" on cake if candle lit
+    if (candleLit) {
+      ctx.fillStyle = '#f9a8c9';
+      ctx.font = 'bold 28px Playfair Display, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('19', g.cx, g.by + g.bh/2);
+    }
+  }
+
+  function update() {
+    // Update sparkles
+    sparkles = sparkles.filter(s => s.life > 0);
+    sparkles.forEach(s => {
+      s.x += s.vx; s.y += s.vy;
+      s.vy += 0.1;
+      s.life -= 0.03;
+    });
+
+    // Magic trails decay
+    magicTrails = magicTrails.filter(t => t.life > 0);
+    magicTrails.forEach(t => { t.life -= 0.04; t.r += 0.5; });
+
+    // Fireworks
+    fireworks = fireworks.filter(fw => Date.now() - fw.born < 1500);
+    fireworks.forEach(fw => {
+      fw.particles.forEach(p => {
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 5) p.trail.shift();
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.08;
+        p.vx *= 0.98;
+        p.life = Math.max(0, 1 - (Date.now() - fw.born) / 1500);
+      });
+    });
+
+    // Decorations pop in
+    decorations.forEach(d => {
+      if (d.scale < 1.2) d.scale += 0.12;
+      else if (d.scale > 1) d.scale -= 0.04;
+    });
+  }
+
+  function loop(t) {
+    if (!document.getElementById('cake-view').classList.contains('active')) {
+      requestAnimationFrame(loop);
+      return;
+    }
+    ctx.clearRect(0, 0, W, H);
+    drawCake(t);
+    update();
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+}
+</script>
+
+<audio id="bgm" loop preload="auto"><source src="blossom.mp3 "type="audio/mpeg"></audio>
+<button id="muteBtn" onclick="toggleMute()" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;background:rgba(249,217,168,0.1);border:1px solid rgba(249,217,168,0.3);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem;color:rgba(249,217,168,0.7);backdrop-filter:blur(4px);transition:all 0.2s;display:flex;align-items:center;justify-content:center;" title="Toggle music">🔊</button>
+<script>
+var bgm = document.getElementById('bgm');
+var muted = false;
+bgm.volume = 0.5;
+document.addEventListener('click', function() { bgm.play().catch(function(){}); }, {once: true});
+bgm.play().catch(function(){});
+function toggleMute() { muted = !muted; bgm.muted = muted; document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊'; }
+</script>
+</body>
+</html>
