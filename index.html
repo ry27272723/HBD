@@ -571,7 +571,7 @@ function initCake() {
     if (candleLit) {
       if (isOnCake(e.clientX, e.clientY)) {
         // Add decoration
-        const emojis = ['🌸','⭐','💫','✨','🌟','🎀','💝','🌙','🦋','🌺'];
+        const emojis = ['🌸','⭐','💫','✨','🌟','🎀','💝','🌙'];
         decorations.push({
           x: e.clientX, y: e.clientY,
           emoji: emojis[Math.floor(Math.random()*emojis.length)],
@@ -794,7 +794,7 @@ function initCake() {
       ctx.font = 'bold 28px Playfair Display, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('19', g.cx, g.by + g.bh/2);
+      ctx.fillText('19', g.cx, g.by + g.bh/2-125);
     }
   }
 
